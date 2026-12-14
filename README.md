@@ -1,1 +1,0 @@
-RecipeFinder is a C# / .NET Framework 4.7.2 WPF desktop application for finding recipes based on available ingredients, featuring a categorized ingredient panel, real-time match percentage ranking, local SQLite storage, simulated JSON catalog synchronization, and a detailed recipe view.
