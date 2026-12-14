@@ -1,0 +1,194 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+
+    <OutputType>WinExe</OutputType>
+
+    <TargetFramework>net472</TargetFramework>
+
+    <UseWPF>true</UseWPF>
+
+    <RootNamespace>RecipeFinderWPF</RootNamespace>
+
+    <AssemblyName>RecipeFinderWPF</AssemblyName>
+
+    <LangVersion>latest</LangVersion>
+
+    <Nullable>disable</Nullable>
+
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+
+    <Deterministic>true</Deterministic>
+    <ApplicationIcon Condition="Exists('Images\icon.ico')">Images\icon.ico</ApplicationIcon>
+
+    <!-- x64: нативная e_sqlite3 из NuGet — win-x64; AnyCPU на net472 часто даёт 32-bit и ломает загрузку -->
+
+    <PlatformTarget>x64</PlatformTarget>
+
+    <Prefer32Bit>false</Prefer32Bit>
+
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+
+  </PropertyGroup>
+
+
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+
+    <DebugType>full</DebugType>
+
+    <Optimize>false</Optimize>
+
+  </PropertyGroup>
+
+
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+
+    <DebugType>pdbonly</DebugType>
+
+    <Optimize>true</Optimize>
+
+  </PropertyGroup>
+
+
+
+  <ItemGroup>
+
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
+
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+
+    <PackageReference Include="SQLitePCLRaw.config.e_sqlite3" Version="2.1.10" />
+
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.10" />
+
+  </ItemGroup>
+
+
+
+  <ItemGroup>
+
+    <None Update="recipes_mock.json">
+
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+
+    </None>
+
+    <None Update="recipes.db" Condition="Exists('recipes.db')">
+
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+
+    </None>
+
+  </ItemGroup>
+
+
+
+  <ItemGroup>
+
+    <Resource Include="Images\icon.ico" Condition="Exists('Images\icon.ico')" />
+
+    <Resource Include="Images\icon.jpg" Condition="Exists('Images\icon.jpg')" />
+
+    <None Include="Images\**\*">
+
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+
+    </None>
+
+  </ItemGroup>
+
+
+
+  <ItemGroup>
+
+    <Compile Update="Properties\Resources.Designer.cs">
+
+      <DesignTime>True</DesignTime>
+
+      <AutoGen>True</AutoGen>
+
+      <DependentUpon>Resources.resx</DependentUpon>
+
+    </Compile>
+
+    <Compile Update="Properties\Settings.Designer.cs">
+
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+
+      <AutoGen>True</AutoGen>
+
+      <DependentUpon>Settings.settings</DependentUpon>
+
+    </Compile>
+
+    <EmbeddedResource Update="Properties\Resources.resx">
+
+      <Generator>ResXFileCodeGenerator</Generator>
+
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+
+    </EmbeddedResource>
+
+    <None Update="Properties\Settings.settings">
+
+      <Generator>SettingsSingleFileGenerator</Generator>
+
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+
+    </None>
+
+  </ItemGroup>
+
+
+
+  <!-- net472: явно копируем нативную DLL в output (config-пакет не всегда срабатывает в SDK-проекте) -->
+
+  <Target Name="CopyESqlite3Native" AfterTargets="Build">
+
+  <PropertyGroup>
+
+    <_ESqliteRuntime Condition="'$(PlatformTarget)' == 'x86'">win-x86</_ESqliteRuntime>
+
+    <_ESqliteRuntime Condition="'$(PlatformTarget)' != 'x86'">win-x64</_ESqliteRuntime>
+
+    <_ESqlite3FromPkg>$(NuGetPackageRoot)sqlitepclraw.lib.e_sqlite3\2.1.10\runtimes\$(_ESqliteRuntime)\native\e_sqlite3.dll</_ESqlite3FromPkg>
+
+  </PropertyGroup>
+
+  <Copy
+
+    SourceFiles="$(_ESqlite3FromPkg)"
+
+    DestinationFolder="$(TargetDir)"
+
+    SkipUnchangedFiles="true"
+
+    Condition="Exists('$(_ESqlite3FromPkg)')" />
+
+  <Copy
+
+    SourceFiles="$(_ESqlite3FromPkg)"
+
+    DestinationFolder="$(TargetDir)runtimes\$(_ESqliteRuntime)\native\"
+
+    SkipUnchangedFiles="true"
+
+    Condition="Exists('$(_ESqlite3FromPkg)')" />
+
+  <Warning
+
+    Text="e_sqlite3.dll not found at $(_ESqlite3FromPkg). Run: dotnet restore"
+
+    Condition="!Exists('$(_ESqlite3FromPkg)')" />
+
+  </Target>
+
+</Project>
+
+

@@ -1,0 +1,97 @@
+<Window x:Class="RecipeFinderWPF.Views.RecipeDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Рецепт" Height="640" Width="520"
+        WindowStartupLocation="CenterOwner"
+        Background="#0B0B0B" ResizeMode="CanResizeWithGrip"
+        ShowInTaskbar="False">
+
+    <Border Margin="16" Background="#141414" CornerRadius="20" BorderBrush="#3D3220" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect Color="#D4AF37" BlurRadius="30" ShadowDepth="0" Opacity="0.12"/>
+        </Border.Effect>
+
+        <Grid Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock x:Name="txtTitle" FontSize="20" FontWeight="Bold" Foreground="#F0E6C8"
+                               FontFamily="Georgia" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="txtMeta" FontSize="11" Foreground="#888" Margin="0,6,0,0"/>
+                </StackPanel>
+
+                <Button Grid.Column="1" Content="✕" Width="32" Height="32" Margin="8,0,0,0"
+                        Background="Transparent" Foreground="#888" BorderThickness="0" Cursor="Hand"
+                        Click="CloseButton_OnClick" FontSize="14"/>
+            </Grid>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Border x:Name="imageHost" Height="180" CornerRadius="14" ClipToBounds="True"
+                            Background="#1A1A1A" Margin="0,0,0,16"/>
+
+                    <TextBlock x:Name="txtDescription" Foreground="#A8A8A8" FontSize="12"
+                               TextWrapping="Wrap" Margin="0,0,0,18" LineHeight="18"/>
+
+                    <TextBlock Text="ИНГРЕДИЕНТЫ" Foreground="#D4AF37" FontSize="11"
+                               FontWeight="Bold" Margin="0,0,0,8"/>
+                    <ItemsControl x:Name="ingredientsList" Margin="0,0,0,20">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Margin="0,3">
+                                    <TextBlock Text="✧ " Foreground="#6B532F" FontSize="10"/>
+                                    <TextBlock Text="{Binding}" Foreground="#E0E0E0" FontSize="12" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Text="ПРИГОТОВЛЕНИЕ" Foreground="#D4AF37" FontSize="11"
+                               FontWeight="Bold" Margin="0,0,0,10"/>
+                    <ItemsControl x:Name="stepsList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="28"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Width="22" Height="22" CornerRadius="11"
+                                            Background="#2A2215" BorderBrush="#D4AF37" BorderThickness="1">
+                                        <TextBlock Text="{Binding StepNumber}" Foreground="#D4AF37"
+                                                   FontSize="11" FontWeight="Bold"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Grid.Column="1" Text="{Binding Text}" Foreground="#C8C8C8"
+                                               FontSize="12" TextWrapping="Wrap" LineHeight="18" Margin="8,0,0,0"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Button Grid.Row="2" Content="Закрыть" Height="40" Margin="0,16,0,0"
+                    Background="#D4AF37" Foreground="#0B0B0B" FontWeight="Bold"
+                    BorderThickness="0" Cursor="Hand" Click="CloseButton_OnClick">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="12">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </Grid>
+    </Border>
+</Window>

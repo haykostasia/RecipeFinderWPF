@@ -1,0 +1,3 @@
+<wpf:WpfSettings xmlns:wpf="http://schemas.jetbrains.com/teamcity/wpf/2024">
+  <wpf:EnableHotReload>true</wpf:EnableHotReload>
+</wpf:WpfSettings>
